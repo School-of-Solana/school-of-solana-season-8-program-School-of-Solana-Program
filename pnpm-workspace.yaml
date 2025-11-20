@@ -1,0 +1,7 @@
+packages:
+  - frontend
+  - anchor_project
+
+onlyBuiltDependencies:
+  - bigint-buffer
+  - sharp
