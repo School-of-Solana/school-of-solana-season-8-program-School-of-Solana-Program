@@ -1,94 +1,130 @@
-![School of Solana](https://github.com/Ackee-Blockchain/school-of-solana/blob/master/.banner/banner.png?raw=true)
+# OTC_Options_v1
 
-## 📚Solana Program
-We are about halfway through the course, and you already have some experience with programming on Solana. It is time to create something on your own! You will be building a dApp that will serve as the culmination of everything you have learned so far. Feel free to implement whatever comes to your mind, (as long as it passes the requirements).
+## Overview
 
-**This does not mean that the School of Solana is coming to an end just yet!** There are still several exciting lectures ahead, as well as one security related task.
+OTC_Options_v1 is a decentralized application (dApp) built on Solana using the Anchor framework for the on-chain program and Next.js/React for the frontend. The project demonstrates a full-stack workflow for building, testing, and deploying a Solana program with a modern web interface.
 
-### Task details
-This task consists of two parts:
-1. **Core of your dApp**
-    - A deployed Solana program.
-2. **Frontend**
-    - A simple frontend to interact with the dApp.
+### Features
+- **Anchor Solana Program**: Written in Rust, using PDAs and Anchor macros for security and composability.
+- **Comprehensive TypeScript Tests**: Each instruction is tested for both success and failure scenarios.
+- **Next.js Frontend**: Modern React-based UI for interacting with the Solana program.
+- **Wallet Integration**: Supports Solana wallet adapters for seamless user experience.
+- **Automated Scripts**: For keypair setup, airdrop, deployment, and testing.
+- **Vercel Deployment Ready**: Easily deploy the frontend to Vercel or any static hosting provider.
 
-### Requirements
-- An Anchor program deployed on **Devnet** or **Mainnet**.
-- The Anchor program must use a PDA (Program Derived Address).
-- At least one TypeScript **test** for each Anchor program instruction. These tests should cover both **happy** and **unhappy** (intentional error-triggering) scenarios.
-- A simple **frontend** deployed using your preferred provider (for more info, check below).
-- A filled out **PROJECT_DESCRIPTION.md** file.
+---
 
-### Ideas
-We highly recommend starting with something simple. Take time to think through your project and work on it in iterations. Do not try to implement everything at once!
+## Project Structure
 
-Below is a list of few ideas to get you started:
-- **Social app**
-    - Instagram
-    - Giphy
-    - Friendtech
-    - Spotify
-- **Blog**
-- **Voting** ([D21 - Janeček method](https://www.ih21.org/en/guidelines))
-- **DeFi**
-    - Raffles
-    - Escrow
-    - Tipping
-    - Lending ([Save Documentation](https://docs.save.finance/))
-    - Liquid Staking ([Marinade Documentation](https://docs.marinade.finance/))
-    - Data Query with Pyth ([Pyth Documentation](https://docs.pyth.network/price-feeds))
-    - AMM ([Raydium Documentation](https://raydium.gitbook.io/raydium/))
-- **Gaming**
-    - Browser Game ([Gaming on Solana](https://solanacookbook.com/gaming/nfts-in-games.html#nfts-in-games))
+```
+OTC_Options_v1/
+├── anchor/                # Anchor program (Rust)
+│   ├── programs/
+│   ├── src/
+│   ├── tests/
+│   ├── target/
+│   ├── Anchor.toml
+│   └── Cargo.toml
+├── public/                # Static assets for frontend
+├── src/                   # Next.js frontend source
+│   ├── app/               # App directory (Next.js 13+)
+│   ├── components/        # Reusable React components
+│   ├── lib/               # Utility functions
+│   └── ...
+├── package.json           # Project dependencies and scripts
+├── tsconfig.json          # TypeScript configuration
+├── README.md              # Project documentation
+└── ...
+```
 
-### Deadline
-The deadline for this task is **Wednesday, November 19th, at 23:59 UTC**.
->[!CAUTION]
->Note that we will not accept submissions after the deadline.
+---
 
-### Submission
-There are two folders, one for the Anchor project, and one for the frontend. Push your changes to the **main** branch of **this** repository.
+## Getting Started
 
->[!IMPORTANT]
->It is essential that you fill out the `PROJECT_DESCRIPTION.md` template completely and accurately. This document will be used by AI for the initial evaluation, so provide detailed information about your project, including working links, clear descriptions, and technical implementation details.
+### Prerequisites
+- Node.js (v18+ recommended)
+- pnpm (or npm/yarn)
+- Rust & Anchor CLI
+- Solana CLI
 
->[!NOTE]
->Your submission repository is public. Feel free to share the link to showcase your work!
+### Installation
 
-### Evaluation
-The evaluation process is based on the **requirements**. If you meet the requirements, you pass the task!
+Clone the repository and install dependencies:
 
->[!NOTE]
->The first round of evaluations will be conducted by AI to verify requirements before manual review. AI can make mistakes. If you believe you fulfilled all requirements but weren't graded correctly, please create a support ticket and we will resolve the issue.
+```bash
+git clone <your-repo-url>
+cd OTC_Options_v1
+pnpm install
+```
 
->[!CAUTION]
->We expect original work that demonstrates your understanding and creativity. While you may draw inspiration from examples covered in lessons and tasks, **direct copying is not acceptable**. If you choose to build upon an example from the School of Solana materials, you must significantly expand it with additional features, instructions, and functionality to showcase your learning progress. 
+### Anchor Program
 
-### Example Workflow
-Let's say you are going to implement the Twitter dApp as the Solana Program. Here's how the steps could look:
+Build and test the Anchor program:
 
-**1.** Implement Twitter dApp using the Anchor framework.
+```bash
+cd anchor
+anchor build
+anchor test
+```
 
-**2.** Test the Twitter dApp using the Anchor framework.
+Deploy to Devnet:
 
-**3.** Deploy the Twitter dApp on the Solana Devnet.
+```bash
+anchor deploy --provider.cluster devnet
+```
 
-**4.** Using the create solana dapp template, implement frontend for the Twitter dApp.
+### Frontend
 
-**5.** Publish Frontend using [Vercel](https://vercel.com). Ensure the deployment is publicly accessible.
+Start the development server:
 
-**6.** Fill out the PROJECT_DESCRIPTION.md template.
+```bash
+pnpm dev
+```
 
-**7.** Submit the Twitter dApp using GitHub Classroom.
+Build for production:
 
-### Useful Links
-- [Vercel](https://vercel.com)
-- [Create Solana Dapp](https://github.com/solana-foundation/create-solana-dapp)
-- [Account Macro Constraints](https://docs.rs/anchor-lang/0.31.1/anchor_lang/derive.Accounts.html)
-- [Solana Developers Courses](https://solana.com/developers/courses)
+```bash
+pnpm build
+```
 
------
+---
 
-### Need help?
->[!TIP]
->If you have any questions, feel free to reach out to us on [Discord](https://discord.gg/z3JVuZyFnp).
+## Scripts
+
+- `solana-keypair-setup.sh`: Automates keypair creation and configuration.
+- `airdrop-and-deploy.sh`: Requests airdrop and deploys the program to Devnet.
+- `test-with-keypair.sh`: Runs tests with a specific keypair.
+
+---
+
+## Testing
+
+TypeScript tests are located in `anchor/tests/`. Each instruction is covered with both happy and unhappy path scenarios.
+
+Run all tests:
+
+```bash
+cd anchor
+anchor test
+```
+
+---
+
+## Deployment
+
+Frontend can be deployed to Vercel or any static hosting provider. For Vercel:
+
+1. Install Vercel CLI: `npm i -g vercel`
+2. Run `vercel` in the project root and follow the prompts.
+
+---
+
+## Contributing
+
+Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+
+---
+
+## License
+
+MIT
